@@ -1,0 +1,125 @@
+{
+  "acquisition_documents_sharing_fit_layout": 39,
+  "fold_salt": "DocFlow-R-followup-design-20261122-v1",
+  "groups_and_folds": {
+    "ad-buy-form/acquisition": {
+      "components": 25,
+      "documents": 50,
+      "fold_counts": {
+        "1": 13,
+        "2": 13,
+        "3": 12,
+        "4": 12
+      },
+      "split_keys": 25,
+      "templates": 25
+    },
+    "ad-buy-form/fit": {
+      "components": 38,
+      "documents": 80,
+      "fold_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20,
+        "4": 20
+      },
+      "split_keys": 38,
+      "templates": 38
+    },
+    "registration-form/fit": {
+      "components": 52,
+      "documents": 76,
+      "fold_counts": {
+        "1": 19,
+        "2": 19,
+        "3": 19,
+        "4": 19
+      },
+      "split_keys": 52,
+      "templates": 2
+    },
+    "registration-form/short_tune": {
+      "components": 12,
+      "documents": 12,
+      "fold_counts": {
+        "LOO-01": 1,
+        "LOO-02": 1,
+        "LOO-03": 1,
+        "LOO-04": 1,
+        "LOO-05": 1,
+        "LOO-06": 1,
+        "LOO-07": 1,
+        "LOO-08": 1,
+        "LOO-09": 1,
+        "LOO-10": 1,
+        "LOO-11": 1,
+        "LOO-12": 1
+      },
+      "split_keys": 12,
+      "templates": 1
+    }
+  },
+  "historical_seed17_oof": {
+    "ad-buy-form": {
+      "documents_on_shared_templates": 51,
+      "shared_templates": 10,
+      "templates": 38
+    },
+    "registration-form": {
+      "documents_on_shared_templates": 76,
+      "shared_templates": 2,
+      "templates": 2
+    }
+  },
+  "pinned_members": {
+    "CPU/evidence/cohorts.json": "33d6f63aad4a26b00cd8bc3863c0dec913417716935cf7924f65b15b9692c4c9",
+    "CPU/evidence/cpu_table_reader.py": "4bcfe75ca4aeef0784e3e1c239a2ef9113476d869aeacc71a439aba940d13ba1",
+    "CPU/evidence/cpu_table_weights.npz": "581fe1f0d0cb9cef8f920ccafe38cc468d138e8c2ec3c01e56319144cd2c0c6e",
+    "CPU/evidence/name_spans.py": "80e2699c8a43e711ab77d50476fcfdf96c69b739a9adc75ae6060f5e689b888a",
+    "CPU/evidence/parameters.json": "6a095762f7b4a18b036911f874d4e43671297193fe4a26cf7e33a0be65befa4f",
+    "CPU/evidence/routing_freeze.json": "55feeb4852321ca87f35472b3f401a337687d1ef264313ed033e04358497f530",
+    "CPU/evidence/row_assignment.py": "ecd6bdabce10091e0fb104c9d8b13f3da6047f238a0cfa0c5bfe2c8cc189d2e3",
+    "CPU/evidence/template_route.py": "40ded2dee4543bf8fbed6bf76b5ce7f45778a6d489bef4578ec556f9c4d56070",
+    "R3/results/finish_freeze.json": "665de3a51916c2963c94c1aca16e411061d94470e9454cfef5ec7b19a2b8b268",
+    "R3/src/data.py": "c271e99a6ad7e6380b84cb081eecf1e8344427383e12e5b34898276c6e6328a4",
+    "R3/src/fields.py": "e88dfef325ac6393603a511f80cc94e116b2412e6c9c6fdd544fc8a5ef95fa86",
+    "R3/src/network.py": "df2db57f523628a28da2b540891c2576e606b80e15b2d37eef3fa2732b1e47c5",
+    "R3/src/statistics_report.py": "f87b2112804e8228c8539c8aa26464163963463c1d2d66c047df4af9d2b5811f",
+    "R3/src/vrdu/evaluate.py": "8b65d3ccd17facdbbb58d280ba093bba6527e97bf8a304eeee0204b37cbd8112",
+    "R3/store/registry.json": "ab582d3da6a5f70e06f57d6ef60de21210eeb7d99441d17344a0183084fc17ab"
+  },
+  "short_loo_exclude_from_auxiliary_fit": {
+    "089f84fc6a94739ce779bd0f": [
+      "7475ac3bf0441ac69067fed9",
+      "75f1d0a5af533b125a1f6c75",
+      "beafdb5be2aea3c1f7ce0fbc"
+    ],
+    "434cf7171f3284a7414dfcd9": [],
+    "4c58e6d47fd4ce4e5d94841d": [],
+    "5bc4e61e66264204d30f9da8": [],
+    "5fcb4b0c284e2102c33458ce": [
+      "1a7ce5e82e9aff23cb7d6dba",
+      "44118d1d775f1fb6cb968b29"
+    ],
+    "692031d0d401956d99efa6bd": [],
+    "8cedc6a327b1c11fe57e89bf": [],
+    "8d3f94e84ed6d85f96a87a0d": [
+      "30fc95c803ca2460d119c01b",
+      "7ea1a4d54fc46cf13b445795",
+      "e27a196e1f37cf115ddb483a"
+    ],
+    "bcc6648cc703ef88686f50fc": [],
+    "c30d9e86320af828864c5b05": [],
+    "dc88e6e38f5a620031e9f3e3": [],
+    "e1a0da40113e7a3151f5bd2f": []
+  },
+  "short_tune_present": {
+    "foreign_principle_name": 10,
+    "registrant_name": 12
+  },
+  "source_sha256": {
+    "CPU": "1b8791d96a37fd803aa1ffde02a87c94170a7de1676308e07592680d21b66e5a",
+    "R3": "b7b869dea6e5033bb42fb576042eeec9c7af156ce70b2cdd58f3254a39143cef"
+  },
+  "version": "1.0"
+}
