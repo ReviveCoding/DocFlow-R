@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.0",
+  "study": "DocFlow-R | R3 후속 개선 실험",
+  "status": "prospective_design_only",
+  "date": "2026-11-22",
+  "new_gpu_training": false,
+  "confirmation_outcomes_opened": false,
+  "design_inputs": {
+    "r3": "DocFlow_R_Final_Execution_Evidence.zip",
+    "cpu": "DocFlow_R_CPU_Validation_Evidence.zip",
+    "parent_diagnosis_sha256": "c50475bcbfb2ca669d340aa6e31150d6c6f683b5d56d7565e454d5d109257ed7",
+    "scorer": "R3/src/fields.py:doc_score",
+    "denominator": "per-document gold mass floored at 1; unmatched output and incorrect cells can yield loss > 1",
+    "row_evidence": "field, literal text, page, bbox, OCR word IDs, confidence",
+    "key_weights": {
+      "contract_num": 3,
+      "gross_amount": 3,
+      "sub_amount": 3,
+      "registration_num": 3,
+      "default": 1
+    },
+    "registration_field_key": "foreign_principle_name"
+  },
+  "unit": {
+    "development": "development_folds.csv",
+    "ad_group": "layout/duplicate connected component",
+    "registration_group": "organization/duplicate connected component",
+    "fit_policy": "fit using outer training groups only; acquisition annotations behind an oracle; omit held-out groups from every supervised upstream stage",
+    "short_form_auxiliary_purge": "design_metadata.json:short_loo_exclude_from_auxiliary_fit; reverse purge when evaluating non-Short folds",
+    "old_final": "historically exposed regression only",
+    "new_lockboxes": [
+      "new advertising layouts: registry/near-duplicate/landmark screen",
+      "new Short Form organizations: normalized organization/alias component"
+    ],
+    "release": "all surviving policies, comparators, input IDs, scorer and predictions frozen before joint final scoring; cache using scored-input hashes; absent prerequisite means no confirmatory claim",
+    "development_split_counts": {
+      "ad_fit": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "ad_acquisition": [
+        13,
+        13,
+        12,
+        12
+      ],
+      "registration_fit": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "short_tune_loo": 12
+    }
+  },
+  "inference": {
+    "family": [
+      "AD_CELLS",
+      "REG_NAMES",
+      "AD_ROWS",
+      "AD_LABELS"
+    ],
+    "family_alpha": 0.05,
+    "two_sided_alpha_each": 0.0125,
+    "percentile_interval": [
+      0.00625,
+      0.99375
+    ],
+    "resamples": 20000,
+    "bootstrap_seed": 20261122,
+    "training_seeds": [
+      17,
+      41,
+      73
+    ],
+    "aggregation": "paired; sample clusters uniformly with replacement; preserve all documents; average seeds within document first; micro-F1 recalculated from summed confusion counts",
+    "confirmatory_min_groups": 30,
+    "undefined_f1_draws": "withhold interval if any denominator undefined",
+    "power_target_per_primary": 0.8,
+    "sizing": "cluster development simulation; plan A=-0.02 with practical boundary -0.01, registration +0.04 with boundary +0.02; no confirmatory outcomes used",
+    "registration_absent_operational_min": 30,
+    "short_null_fit_minimum": {
+      "positive": 10,
+      "negative": 10,
+      "distinct_positive_orgs": 5,
+      "distinct_negative_orgs": 5
+    },
+    "negative_enrichment": "separate challenge set; exclude from natural-cohort F1",
+    "sample_size_planning_repetitions_min": 2000,
+    "loss_ci_practical_upper": -0.01,
+    "f1_ci_practical_lower": 0.02,
+    "canonical_undefined_f1": "undefined point or any undefined draw => no confirmatory F1 decision"
+  },
+  "primary": [
+    {
+      "id": "AD_CELLS",
+      "population": "previously unseen ad layouts",
+      "control": "C_inc: unchanged R3 predicted_net_benefit neural extraction + frozen incoming-layout row router/pooled fallback",
+      "method": "C11: same neural/scalar inputs and row router, add body/column candidates and evidence-constrained selection for sub_amount and program_desc",
+      "metric": "loss",
+      "seeds": "17,41,73",
+      "statistical": "upper<0",
+      "practical": "upper<-0.01",
+      "arms": [
+        "C_inc",
+        "C00",
+        "C10",
+        "C01",
+        "C11",
+        "C_amount_only",
+        "C_desc_only"
+      ],
+      "development_gates": [
+        "eligible fold-valid upstream",
+        "C00 reproduces original on old pool or reported separately",
+        "one-to-one candidate/gold reachability with lexical and spatial diagnostics",
+        "source and stable slot invariants"
+      ],
+      "candidate_diagnostic": {
+        "max_description_lines": 3,
+        "location_iou_min": 0.3,
+        "same_page": true,
+        "same_matcher": "R3 field matcher",
+        "max_one_to_one": true,
+        "selector_grid": {
+          "logistic_l2_C": [
+            0.1,
+            1,
+            10
+          ],
+          "accept_probability": [
+            0.35,
+            0.5,
+            0.65
+          ]
+        }
+      }
+    },
+    {
+      "id": "REG_NAMES",
+      "population": "previously unseen organizations, Short Form, natural sampling",
+      "control": "N00: frozen guarded multiline foreign-principal-name extractor",
+      "method": "N11: same native OCR, joint blank/stop policy",
+      "metric": "micro_f1",
+      "seeds": "fixed",
+      "statistical": "lower>0",
+      "practical": "lower>0.02",
+      "arms": [
+        "N00",
+        "N10_null",
+        "N01_stop",
+        "N11",
+        "N_line_reference",
+        "N_role_diagnostic"
+      ],
+      "development_gates": [
+        "12 leave-one-org-out folds with auxiliary org purge",
+        "scarce negatives: use fixed no-evidence rule; uncertainty retains incumbent",
+        "separate absent-challenge and natural mixture",
+        "registrant_name is secondary"
+      ],
+      "operational_gate": {
+        "minimum_natural_absent_cases": 30,
+        "absent_fpr_delta_max": 0,
+        "previously_correct_positive_harm_fraction_max": 0.02
+      },
+      "stop_line_height_multipliers": [
+        1.25,
+        1.75,
+        2.25
+      ]
+    },
+    {
+      "id": "AD_ROWS",
+      "population": "previously unseen ad layouts",
+      "control": "R_best: strongest native, height, overlap, amount, pitch, pooled, incoming, or pitch plus pooled arm on group-held-out development",
+      "method": "R_shrink: page pitch normalization and robust offset shrunk to a training prior, estimated from disjoint provisional row blocks",
+      "metric": "loss",
+      "seeds": "17,41,73",
+      "statistical": "upper<0",
+      "practical": "upper<-0.01",
+      "arms": [
+        "R_native",
+        "R_height",
+        "R_overlap",
+        "R_amount",
+        "R_pitch",
+        "R_pooled",
+        "R_incoming",
+        "R_pitch_pooled",
+        "R_local",
+        "R_shrink",
+        "R_shuffled_pairs"
+      ],
+      "frozen_grid": {
+        "shrinkage_pseudocount": [
+          2,
+          4,
+          8
+        ],
+        "min_anchor_pairs": 3,
+        "max_normalized_MAD": 0.5,
+        "anchor_conf_min": 0.8
+      },
+      "development_gates": [
+        "same input cell multiset in every arm",
+        "independent layout input only; no cross-document state",
+        "no eligible anchors -> exact comparator fallback",
+        "existing learned layout method retained in known-layout regression"
+      ]
+    },
+    {
+      "id": "AD_LABELS",
+      "population": "future documents with unseen ad layouts; conditional on fixed acquisition pool and CPU update recipe",
+      "control": "Q_best: strongest same-unit baseline in nested development; bound to exact CPU learner, budget and compute",
+      "method": "Q_future: cross-fitted CPU estimates of loss change on other layouts from revealing a single field annotation",
+      "metric": "loss",
+      "seeds": "17,41,73",
+      "statistical": "upper<0",
+      "practical": "upper<-0.01",
+      "arms": [
+        "Q_random",
+        "Q_raw",
+        "Q_calibrated",
+        "Q_boundary",
+        "Q_diversity",
+        "Q_immediate",
+        "Q_future",
+        "Q_masked_same_ID",
+        "Q_row_pair_secondary"
+      ],
+      "schedule": {
+        "primary_budget_candidates": [
+          60,
+          40,
+          20
+        ],
+        "attempts_cap": 120,
+        "report_prefixes": [
+          20,
+          40,
+          60
+        ],
+        "cost_ablation_minutes": 30
+      },
+      "development_gates": [
+        "singleton reveal/mask same starting checkpoint/tokens/steps",
+        "pre-query features only; utility measured on disjoint inner future groups",
+        "same valid field K in every primary arm; shortfall => primary unconfirmed; refit all at common prefix as secondary",
+        "future holdout is never a utility target",
+        "row-pair and supported full-row labels in real-time or scenario cost comparisons only"
+      ],
+      "lookahead": {
+        "candidate_units_per_inner_rotation_max": 60,
+        "ridge_regularization_grid": [
+          0.1,
+          1,
+          10
+        ],
+        "same_input_stream_across_policies": true,
+        "annotation_cost_ratio_grid": [
+          0.5,
+          1,
+          2,
+          4
+        ]
+      }
+    }
+  ],
+  "engineering": {
+    "id": "OPS",
+    "arms": [
+      "keep/no reread",
+      "legacy automatic overwrite",
+      "fallback candidate with evidence/acceptance gate"
+    ],
+    "review": "same ordered document/field IDs and same review budget across arms in the OCR adoption comparison; log executed OCR calls/time separately",
+    "reader": "device provenance; Windows region Tesseract eng PSM 6 per recorded version, 5.5.0 eng PSM 6 as separate CPU baseline; common canonical OCR for quality arms",
+    "blocks": 10,
+    "warmup_per_arm_per_block": 3,
+    "metrics": [
+      "byte-stable canonical offline/API parity for same policy",
+      "source links",
+      "full request p50/p95/p99",
+      "paired block p95 ratio",
+      "correction/harm",
+      "calls, review seconds, CPU time"
+    ],
+    "latency_gate": "upper 95% paired block-bootstrap interval for new/old p95 ratio <=1.10; 10,000 draws; endpoint p95 excludes warm-up; same input strata, device, cache regime and concurrency=1",
+    "quality_gate": "quality intervention paired mean loss <= control; single fixed-policy parity 100% and source completeness 100% on changed nonempty values",
+    "real_cost": "requires observed human timings and mistakes, not oracle lookup",
+    "pairing": {
+      "blocks": 10,
+      "order_ab": 5,
+      "order_ba": 5,
+      "warmup_excluded": true,
+      "latency_resamples": 10000,
+      "latency_seed": 20261122,
+      "statistic": "ratio of mean block p95s; resample paired blocks",
+      "only_successful_requests_insufficient_with_timeouts": true
+    }
+  },
+  "routing": {
+    "missing_gold_candidates": "repair OCR region or candidate coverage; do not tune row geometry for absent cells",
+    "reachable_gold_unselected": "constrained selection & boundary",
+    "selected_correct_cell_bad_row": "use AD_ROWS after simple baselines",
+    "few_negatives": "fixed conservative blank rule or new org-disjoint development-only labels",
+    "no_future_label_effect": "retain simpler selector; relation supervision is a separate experiment",
+    "new_data_unavailable": "development evidence only"
+  },
+  "inputs_required_for_confirm": [
+    "dated sampling frame and locked IDs",
+    "exposure and duplicate ledger",
+    "ad template fingerprints or registration org mapping",
+    "blinded gold with adjudication, canonical OCR and input identity",
+    "checkpoint, comparator and policy hashes",
+    "per-arm outputs and replay receipt",
+    "ordered resource and annotation ledgers"
+  ],
+  "packaging": "design and statistical tooling only, contains no new outcome tables",
+  "external_intake": {
+    "duplicate_cosine": 0.975,
+    "token_count_ratio": 0.92,
+    "ad_min_landmarks": 4,
+    "ad_max_previous_similarity_exclusive": 0.55,
+    "legacy_routing_similarity_at_least": 0.68,
+    "legacy_routing_gap_at_least": 0.05,
+    "primary_failures": "use frozen comparator fallback; if it too fails use empty system output and count failure",
+    "annotation": "two blinded annotators and independent adjudicator; keep unresolved/exclusion ledger"
+  }
+}

@@ -1,0 +1,594 @@
+{
+  "project_id": "docflow_r",
+  "design_version": "1.1",
+  "root_release": "1.0.1",
+  "root_schema_version": "1.0",
+  "date_new_york": "2026-11-21",
+  "status": "design_specification_locked",
+  "execution_freeze_status": "pending_R1_R2_and_R3_receipt",
+  "research_runs_this_turn": 0,
+  "final_scoring_opened": false,
+  "new_performance_results": null,
+  "methods_locked": true,
+  "release_metadata": {
+    "vrdu_git_commit": "04a4df7ac5cc694e51c48115c03fe428f0e240cc",
+    "evaluator_git_commit": "9394dfc803d4e8e501c66b353ba40c9db7309b78",
+    "reference_evaluator": "https://github.com/google-research/google-research/blob/9394dfc803d4e8e501c66b353ba40c9db7309b78/vrdu/evaluate.py",
+    "meta": {
+      "ad_buy": {
+        "url": "https://github.com/google-research-datasets/vrdu/blob/04a4df7ac5cc694e51c48115c03fe428f0e240cc/ad-buy-form/main/meta.json",
+        "git_blob_sha1": "8183fcf51740b63f278e035feb25aca2910dc812"
+      },
+      "registration": {
+        "url": "https://github.com/google-research-datasets/vrdu/blob/04a4df7ac5cc694e51c48115c03fe428f0e240cc/registration-form/main/meta.json",
+        "git_blob_sha1": "d9a6be3274fbbe00b9b55cf99f079e382811dd1b"
+      }
+    },
+    "historic_exposure_sources": [
+      {
+        "url": "https://github.com/ReviveCoding/VERA-Document-Field-Extraction-and-Verification-Under-a-Fixed-OCR-Budget/blob/07694fb9d63629ce95ceb98603c593e862e1244a/vera_all30/results/external_sources.json",
+        "git_blob_sha1": "48c89316b5f1fa3846a70b583b0a08e64edb8a66",
+        "entries": 60
+      },
+      {
+        "url": "https://github.com/ReviveCoding/VERA-Document-Field-Extraction-and-Verification-Under-a-Fixed-OCR-Budget/blob/07694fb9d63629ce95ceb98603c593e862e1244a/studies/deployed_ocr/sources.json",
+        "git_blob_sha1": "0b734c21b0afac208f583afc2801b054a59cf61f",
+        "entries": 60
+      }
+    ],
+    "prior_union_by_exact_local_filename": {
+      "ad-buy-form": 45,
+      "registration-form": 70
+    },
+    "registration_prior_unique_by_filename_suffix": {
+      "Amendment": 24,
+      "Dissemination Report": 24,
+      "Short-Form": 22
+    },
+    "cohorts": {
+      "ad_seen": {
+        "release_path": "ad-buy-form/few_shot-splits/DeepForm-kno_template-train_200-test_141-valid_100-SD_0.json",
+        "release_url": "https://github.com/google-research-datasets/vrdu/blob/04a4df7ac5cc694e51c48115c03fe428f0e240cc/ad-buy-form/few_shot-splits/DeepForm-kno_template-train_200-test_141-valid_100-SD_0.json",
+        "git_blob_sha1": "d1864852ba3e5754e02361147ab008852656a9e0",
+        "listed_train": 200,
+        "listed_valid": 100,
+        "listed_test": 141,
+        "exact_prior_test_matches": 25,
+        "upper_bound_after_two_manifests": 116,
+        "test_roster_sha256": "6e22fdb03e1e596771a499b41576c262cc595631d489016866a103623d96db0f",
+        "known_excluded_test_roster_sha256": "b91933f411f69d533c73267a25c83785ac09c9ffec1d1d408a6f4aa23b464b10",
+        "effective_final_n": null
+      },
+      "ad_mixed": {
+        "release_path": "ad-buy-form/few_shot-splits/DeepForm-mixed_template-train_200-test_300-valid_100-SD_0.json",
+        "release_url": "https://github.com/google-research-datasets/vrdu/blob/04a4df7ac5cc694e51c48115c03fe428f0e240cc/ad-buy-form/few_shot-splits/DeepForm-mixed_template-train_200-test_300-valid_100-SD_0.json",
+        "git_blob_sha1": "9aa0651ad7c7d3c568169f3ea9f9d68166a72a62",
+        "listed_train": 200,
+        "listed_valid": 100,
+        "listed_test": 300,
+        "exact_prior_test_matches": 45,
+        "upper_bound_after_two_manifests": 255,
+        "test_roster_sha256": "86b5c450062cdee48ed352fef61af0e23d0bda534e77e383d370916b39584421",
+        "known_excluded_test_roster_sha256": "708f3161ffe993a0fe7dbb47349222fa82f5440e78fe5b2c7ca94b6e3c47ca56",
+        "effective_final_n": null
+      },
+      "ad_utl": {
+        "release_path": "ad-buy-form/few_shot-splits/DeepForm-unk_template-train_200-test_159-valid_100-SD_0.json",
+        "release_url": "https://github.com/google-research-datasets/vrdu/blob/04a4df7ac5cc694e51c48115c03fe428f0e240cc/ad-buy-form/few_shot-splits/DeepForm-unk_template-train_200-test_159-valid_100-SD_0.json",
+        "git_blob_sha1": "98c1a820c2cfe3c298b52a52dc332ec7c753a257",
+        "listed_train": 200,
+        "listed_valid": 100,
+        "listed_test": 159,
+        "exact_prior_test_matches": 20,
+        "upper_bound_after_two_manifests": 139,
+        "test_roster_sha256": "14e585c4842dbf5f87cae77e42a5f034884feeed9dfc44b5b0cc12b6b58c1512",
+        "known_excluded_test_roster_sha256": "3b8a9ec172a974e4126184585400d3d24d862154ff930463241b26ef8e9fb9ce",
+        "effective_final_n": null
+      },
+      "reg_amendment_stl_source": {
+        "release_path": "registration-form/few_shot-splits/FARA-lv1-single_Amendment-train_200-test_300-valid_100-SD_0.json",
+        "release_url": "https://github.com/google-research-datasets/vrdu/blob/04a4df7ac5cc694e51c48115c03fe428f0e240cc/registration-form/few_shot-splits/FARA-lv1-single_Amendment-train_200-test_300-valid_100-SD_0.json",
+        "git_blob_sha1": "bac1132a4b49bca8d3fe0080257ea7cfad8740c1",
+        "listed_train": 200,
+        "listed_valid": 100,
+        "listed_test": 300,
+        "exact_prior_test_matches": 8,
+        "upper_bound_after_two_manifests": 292,
+        "test_roster_sha256": "f48bd71341ed6a2ca65e594977c9b0e679e06452ada2fdce1b88d620a29644eb",
+        "known_excluded_test_roster_sha256": "076ce07352ce583417c3a04ded01fd6e3d8fe6719587c2bcbd2c19e37a468c35",
+        "effective_final_n": null
+      },
+      "reg_mixed_source": {
+        "release_path": "registration-form/few_shot-splits/FARA-lv2-mixed_template-train_200-test_300-valid_100-SD_0.json",
+        "release_url": "https://github.com/google-research-datasets/vrdu/blob/04a4df7ac5cc694e51c48115c03fe428f0e240cc/registration-form/few_shot-splits/FARA-lv2-mixed_template-train_200-test_300-valid_100-SD_0.json",
+        "git_blob_sha1": "b7420fd738ad970c4edb48212c5dfdf8f8555760",
+        "listed_train": 200,
+        "listed_valid": 100,
+        "listed_test": 300,
+        "exact_prior_test_matches": 12,
+        "upper_bound_after_two_manifests": 288,
+        "test_roster_sha256": "b34813b40c8bc9731714d2adff36829ea0575482231143fb6e8e915d41169be8",
+        "known_excluded_test_roster_sha256": "4464979957f0d053857d3dcd4e4faf6b4bb11352ca801e700c5ebb9c3df8fa6f",
+        "effective_final_n": null
+      },
+      "reg_short_utl": {
+        "release_path": "registration-form/few_shot-splits/FARA-lv3-unk_Short-Form-train_200-test_300-valid_100-SD_0.json",
+        "release_url": "https://github.com/google-research-datasets/vrdu/blob/04a4df7ac5cc694e51c48115c03fe428f0e240cc/registration-form/few_shot-splits/FARA-lv3-unk_Short-Form-train_200-test_300-valid_100-SD_0.json",
+        "git_blob_sha1": "541b3e81ae0f573dc0f818f822baa0f0301aa603",
+        "listed_train": 200,
+        "listed_valid": 100,
+        "listed_test": 300,
+        "exact_prior_test_matches": 22,
+        "upper_bound_after_two_manifests": 278,
+        "test_roster_sha256": "96fd48c9b4c1892fa9aae98f65253d5c2200ca821697e7d80b042dda62f5cf0b",
+        "known_excluded_test_roster_sha256": "cc457e38b2a88cf52dfcac7779d0342123275d36fddd14b96888d468e88206b9",
+        "effective_final_n": null
+      }
+    },
+    "roster_digest": "SHA-256 of UTF-8 compact JSON array of NFC-normalized exact filenames sorted by Unicode codepoint, ensure_ascii=false, no terminal newline; per corpus.",
+    "eligible_final_n_is_unknown": true,
+    "ad_release_test_sets": "known and unknown are disjoint and partition mixed 300; same release train IDs; counts are not independent replications",
+    "reg_short_valid": "100/100 official valid filenames are Short-Form, the UTL target; quarantine all official valid for both corpora",
+    "scope": "source manifests/metadata only; document values, images, predictions and scores were not used to choose these cohorts"
+  },
+  "research_populations": {
+    "primary": "ad_utl",
+    "secondary": [
+      "ad_seen",
+      "ad_mixed",
+      "reg_short_utl"
+    ],
+    "supplemental": [
+      "reg_amendment_stl_source",
+      "reg_mixed_source"
+    ],
+    "joint_priority": [
+      "reserve primary UTL templates and source components",
+      "reserve evaluation IDs",
+      "exclude every development component from all secondary evaluation rosters"
+    ],
+    "train_source": "official UTL SD_0 train_200 only for each corpus; withhold official valid entirely",
+    "role_targets": {
+      "train": 0.5,
+      "acquisition": 0.25,
+      "calibration": 0.1,
+      "dev": 0.15
+    },
+    "partition_rule": "group exact/near duplicates and parent origins; stratify per verified template where possible. Within each stratum order components by SHA256 of docflow-r-v1.1|split|corpus|component_id; greedily assign each intact component to the largest outstanding document-count target. Tie order train, acquisition, calibration, dev.",
+    "train_refresh_fraction": 0.2,
+    "train_refresh_detail": "use group allocation as above within train at fit:refresh=0.80:0.20 with distinct salt refresh; refresh IDs excluded from every extractor fit",
+    "exposure_policy": "exclude known or unresolved prior exposure from confirmatory final; test model checkpoint lineage including fitted localizers. UTL template disjoint from all development roles, and report prior-asset template exposure separately.",
+    "release_valid_use": "quarantine from every training, acquisition, calibration, policy-fit and threshold-selection loader in both corpora",
+    "template_identity": "use authenticated source mapping or label-blind document-layout fingerprints audited with fixed training-side thresholds, reject ambiguous cases from strong template claim",
+    "opaque_runtime_keys": true,
+    "no_gold_field_or_row_enumeration": true,
+    "derived_split_naming": true,
+    "partition_and_usage_role_separate": true,
+    "reg_optional_conditions": "STL Amendment needs separately trained Amendment-only v0 using existing development IDs. Derived MTL uses the two actual development templates only. Exclude overlap with every development ID/duplicate group and report template support in actual training; no changes to UTL models."
+  },
+  "model": {
+    "checkpoint": "microsoft/layoutlmv3-base",
+    "candidate_revision_from_verified_rfdi_source": "cfbbbff0762e6aab37086fdd4739ad14fe7d5db4",
+    "apply_ocr": false,
+    "window_tokens_including_specials": 512,
+    "stride_overlap_tokens": 128,
+    "heads": [
+      "schema BIO over fixed OCR",
+      "within-document row relation",
+      "queried-slot presence"
+    ],
+    "decoder": "single ownership per word across overlap, highest distance from window edge then earliest start, evidence/geometry-aware row merge, no cross-page join without trained relation evidence",
+    "v0_recipe": "AdamW, learning rate 3e-5, weight decay 0.01, gradient clip norm 1; train heads and last 4 encoder layers, freeze other backbone parameters; 3 fixed passes on train-fit",
+    "v1_recipe": "start from seed-matched v0 with freshly initialized identical AdamW state, same trainable scope, learning rate 1e-5, weight decay 0.01, clip norm 1; two paired passes over common windows",
+    "learning_rate_schedule": "constant; no final-driven early stopping",
+    "loss": "mean supervised terms per head: BIO CE + 0.5 same-row binary CE + 0.5 slot presence binary CE; a head with no authorized labels contributes zero",
+    "v0_references": [
+      "schema anchors plus nearest compatible right/below OCR span",
+      "same BIO logits with geometry-only row grouping",
+      "strongest compatible R-FDI/VERA route on identical information and action budget; log incompatibility explicitly"
+    ],
+    "pilot": {
+      "source": "train-fit only",
+      "max_document_groups": 8,
+      "max_optimizer_updates": 16,
+      "selection": "deterministically cover observed single/multipage and repeated-row cases before filling by split hash",
+      "measure": [
+        "window expansion",
+        "nonpadding tokens per update",
+        "peak VRAM",
+        "time per step and crop",
+        "confident sampling coverage and tractable supervision",
+        "eligible counts",
+        "paired development-side precision estimate from actual document-level data when available"
+      ]
+    },
+    "fixed_compute": "identical ordered forward windows, original-train replay, steps, nonpadding tokens, RNG schedule within each seed across v1 arms; gold masks differ. At least one supervised original-train example per optimizer update.",
+    "seeds": [
+      17,
+      41,
+      73
+    ],
+    "oof": {
+      "folds": 3,
+      "seed": 17,
+      "group": "document/source duplicate component",
+      "part": "train-fit",
+      "shared_router_pretraining": true
+    },
+    "fallback": "single matched seed 17 if the full matched design is infeasible after lower priority tasks are removed; report exploratory only",
+    "train_only_measurement": "record effective batch, gradient accumulation, precision, memory/time and pilot precision before R3. Reuse the first successful engineering run or trace when identical and documented."
+  },
+  "immediate_policy": {
+    "arms": [
+      "keep_original",
+      "random",
+      "raw_confidence",
+      "calibrated_error_risk",
+      "predicted_net_benefit"
+    ],
+    "actions": [
+      "keep",
+      "crop_reread",
+      "review"
+    ],
+    "actions_per_field_max": 1,
+    "reader": "one predeclared Tesseract English PSM 6 read per crop using predicted evidence or a train-fixed schema anchor, no gold location",
+    "replacement": "replace only if nonempty and schema-valid (frozen normalizer); otherwise keep original. Failed or timed-out request consumes the reserved call.",
+    "oracle": "selected field only, with value/verified absence and associated evidence if available; ambiguous or unknown is unresolved, no sibling labels or row graph",
+    "linear_constraints": {
+      "crop_calls_per_document": 1,
+      "review_queries_per_document": 1,
+      "borrow_between_documents": false,
+      "corpus_caps_per_arm": "N eligible documents in each resource, repeated separately per seed"
+    },
+    "sensitivity_budget_pairs_ocr_review": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "comparator_assignment": "rank eligible slots, first review then reread next feasible distinct slot; skip a missing crop without charging unless a call actually started. All ties resolved by salted stable key.",
+    "net_policy": "choose a feasible assignment maximizing the sum of signed predicted document-loss reductions. Include keep at zero, prefer fewer actions on ties.",
+    "baseline_sensitivities": [
+      "weight calibrated risk by prespecified field criticality",
+      "use identical review-first action ordering with the learned scores on dev"
+    ],
+    "panel": "train only; up to 2 slots drawn without replacement per document in each of 3 within-document confidence rank bands, inclusion weights N_band/n_band. Observe keep, real feasible crop read, review on isolated copies; track eligibility separately.",
+    "raw": "geometric mean decoded word probabilities. Explicit absence uses model absence probability; extraction failure has confidence 0.",
+    "risk": "L2 logistic regression (C=1) on allowed pre-action signals, sigmoid calibration on calibration. Target is error under keep.",
+    "benefit_model": "one depth-2 gradient boosting regressor per non-keep action; squared error, 64 trees, learning_rate=0.05, seed=17. Targets are actual L_doc(keep)-L_doc(action) on the isolated field, including harms.",
+    "policy_refresh": "use disjoint train-refresh panel to fit a seed/bundle-specific additive action residual (ridge alpha=1) to the shared train-OOF gain prediction and check risk calibration. Use calibration for probabilities, dev for comparator/operating point.",
+    "invalid_feature_examples": [
+      "filename string",
+      "gold value/spans/row number",
+      "oracle answer",
+      "unrequested reader output",
+      "future corrections",
+      "gold reference denominator",
+      "split membership"
+    ],
+    "support": "no oracle gain substitution for missing reread outcomes; if training support for feasible actions fails, flag the affected comparison"
+  },
+  "acquisition": {
+    "unit": "field query with pre-action slot identity",
+    "rounds": 1,
+    "selectors": [
+      "random",
+      "raw_confidence",
+      "calibrated_error_risk",
+      "predicted_net_benefit"
+    ],
+    "proposed_score": "predicted review benefit minus max(0,predicted gain of feasible reread); infeasible reread contributes zero; this is a proxy to be tested downstream",
+    "K": "min(2*A, sum_d min(4,M_d), available_review_labels_per_arm)",
+    "A": "number of acquisition documents with at least one pre-action queryable slot",
+    "M_d": "number of pre-action queryable slots in document d",
+    "cap_successful_labels_per_doc": 4,
+    "cap_query_attempts_per_arm": "min(sum_d M_d, ceil(1.25*K), available_query_attempts_per_arm)",
+    "labeling_mode": "existing_gold_oracle, only preselected fields revealed. Count all requests including unresolved; follow each arm-specific fixed queue until K valid labels or the attempts cap.",
+    "matched_K_required": true,
+    "allow_identical_selected_sets": true,
+    "on_identical_sets": "report overlap; selector-specific advantage not identifiable from equal training sets",
+    "compare_to_no_label_continuation": true,
+    "hide_unbought_spans_and_relations": true,
+    "audits": [
+      "query ledger -> successful labels -> loss-active label IDs",
+      "each acquired label used at least once",
+      "verified absence trains slot-presence only",
+      "nonalignable present labels may train presence only; report span-usable labels and masked items",
+      "row relations from original full train only",
+      "Jaccard matrix, schema/template coverage, unique source documents"
+    ],
+    "final_condition": "fixed original OCR, keep only, no review or reread",
+    "resource_reporting": [
+      "equal K and identical forward-window/optimization schedule",
+      "actual end-to-end cost at matched resource envelopes when supported"
+    ]
+  },
+  "score": {
+    "id": "critical_weighted_extraction_loss",
+    "direction": "lower_is_better",
+    "aggregation": "mean of document losses, then mean across matched seeds",
+    "formula": "L_d = (sum_k w_k*(substitutions_k + omissions_k + extras_k)) / max(1,sum_k w_k*gold_instances_k)",
+    "unit": "weighted errors per unit of weighted reference mass, document macro average; can exceed one",
+    "weights": {
+      "ad-buy-form": {
+        "contract_num": 3,
+        "gross_amount": 3,
+        "sub_amount": 3,
+        "default": 1
+      },
+      "registration-form": {
+        "registration_num": 3,
+        "default": 1
+      }
+    },
+    "row_alignment": "one-to-one minimum weighted cell-edit assignment with gaps over complete candidate rows; valid alternative mentions of a singleton count once. Matched wrong nonempty value counts once.",
+    "secondary_detail": {
+      "exact_match": "one-to-one aligned checked gold cells; strict NFC, casefold, trim and collapse whitespace; unsupported gold counts as missing; extras reported separately",
+      "row_exactness": "perfectly matched complete rows divided by max(gold rows,predicted rows), zero-over-zero not applicable",
+      "risk_coverage": "per-field raw/calibrated confidence before any action, equal candidate frame, descend by confidence; accepted error among retained eligible candidates, average risk over all nonempty prefix coverages",
+      "calibration": "binary correct under keep; Brier mean (p_correct-y)^2 and ECE in 10 equal-width probability bins, weighted by bin frequency",
+      "official_f1": "one record per registered evaluation ID per model including empty predictions; assert equality of roster before calling pinned scorer"
+    },
+    "failure": "score empty output after unrecovered pipeline failure on every eligible fully assessable document. Unknown annotations masked symmetrically. Score extras even on assessed all-absent docs.",
+    "secondary": [
+      "VRDU evaluator micro/macro F1 on the exact frozen roster",
+      "strict normalized field exact match",
+      "permutation-invariant row exactness",
+      "evidence IoU on annotated supports",
+      "incorrect-to-correct and correct-to-incorrect",
+      "AURC and accepted risk at coverage",
+      "ECE, Brier",
+      "counts, coverage, failed docs",
+      "p50/p95, throughput, peak VRAM, full cost"
+    ],
+    "slices": [
+      "regime",
+      "template",
+      "page count 1/2/3+",
+      "OCR word density using train tertiles",
+      "OCR quality using train tertiles, unavailable separate",
+      "singleton/repeated rows",
+      "critical fields",
+      "pre-action evidence missing",
+      "per-template leave-one-out"
+    ]
+  },
+  "confirmatory": {
+    "cohort": "ad_utl",
+    "delta": "treatment loss minus control loss; negative is favorable",
+    "family": [
+      {
+        "id": "C1",
+        "question": "immediate_routing",
+        "treatment": "v0 benefit, (1,1)",
+        "control": "lowest dev loss among v0 raw/risk/random/keep at same caps"
+      },
+      {
+        "id": "C2",
+        "question": "selector_at_equal_labels",
+        "treatment": "benefit-selected v1 keep",
+        "control": "lowest dev loss among random/raw/risk-selected v1 keep, same K and training"
+      },
+      {
+        "id": "C3",
+        "question": "updated_model_vs_v0",
+        "treatment": "benefit-selected v1 keep",
+        "control": "v0 keep"
+      },
+      {
+        "id": "C4",
+        "question": "additional_labels_vs_training_steps",
+        "treatment": "benefit-selected v1 keep",
+        "control": "v0 continuation with all acquisition supervision masked, same forwards and updates"
+      }
+    ],
+    "comparator_selection": "select once by seed-mean dev document loss; exact tie order raw_confidence, calibrated_error_risk, random, keep_original; raw is always reported",
+    "document_ci_level": 0.95,
+    "family_alpha": 0.05,
+    "method": "paired percentile cluster bootstrap; 20000 draws; same group draw across arms, seeds and four contrasts, average paired seeds within document first; preserve document weights inside resampled independent source groups",
+    "bootstrap_seed": 20261121,
+    "family_method": "Bonferroni: two-sided percentile interval per contrast at 1-0.05/4 = 0.9875; endpoints 0.00625 and 0.99375",
+    "practical_effect_loss_units": 0.01,
+    "superiority": "adjusted upper CI < 0",
+    "practically_meaningful": "adjusted upper CI < -0.01",
+    "below_resolution": "no positive or negative conclusion if interval spans zero; no equivalence claim from nonsignificance",
+    "precision_plan": "use train-only grouped variability to project interval width for audit-only N; target half-width 0.01, report actual precision. No outcome-driven stopping.",
+    "few_cluster_rule": "below 20 independent source clusters, retain descriptive estimates and label precision limited; below 2 clusters no interval. Template-population extrapolation is outside document-conditional inference.",
+    "bundle": "secondary 2 x 2: v0 or benefit-selected v1 crossed with the frozen baseline policy family or predicted-net-benefit router, refreshed per extractor at the same (1,1) limits. Report both keep-only models alongside.",
+    "reg_control": "secondary only: v0 immediate arms, and v1 benefit vs v1 raw and v0, three paired seeds if feasible; local blank label and historic template exposure stated explicitly"
+  },
+  "engineering": {
+    "logical_fit_count": {
+      "ad_buy_v0_v1_including_replay": 18,
+      "registration_v0_raw_v1_benefit_v1": 9,
+      "shared_oof_fits_across_two_corpora": 6,
+      "total_planned_core_and_registration_plus_oof_before_optional_and_pilot": 33
+    },
+    "cost_stages": [
+      "panel collection",
+      "initial OCR/render",
+      "fit and OOF",
+      "acquisition and unused/failed attempts",
+      "recalibration",
+      "inference/reread/review",
+      "profiling, queue, persistence, retries"
+    ],
+    "served_bundle": [
+      "preprocess",
+      "OCR",
+      "model+heads",
+      "tokenizer/processor",
+      "schema/normalizer",
+      "calibrator",
+      "router",
+      "operating thresholds/caps"
+    ],
+    "tests": [
+      "duplicate request and correction",
+      "same key different payload",
+      "stale prediction correction",
+      "malformed image",
+      "interruption before/after write",
+      "restart",
+      "wrong model/calibrator pair",
+      "rollback",
+      "old client",
+      "offline and service parity"
+    ],
+    "profiling": "fixed dev replay, same hardware, order, threads, concurrency and cache state; 10 paired fresh-process blocks alternating AB/BA; fixed W is all eligible dev documents in deterministic order, each block runs one cold request, a fixed unscored warm-up of 3 requests and W warm requests per path. Record per-document latency and paired-block percentile bootstrap, 20000 draws; an incomplete schedule is descriptive. Profile the slowest observed stage, evaluate uninstrumented.",
+    "quality_gate": "exact equality of normalized outputs, evidence, row grouping, actions, failures and budgets; max absolute confidence difference <= 1e-6 on matched workload",
+    "speed_claim": "paired block 95% bound supports improvement and point reduction in warm end-to-end p95 >=10%; report cold separately, no deployment claim beyond measured workload",
+    "expense": "core uses local OCR and archived annotations; paid external budget for this design 0; unknown actual money/human minutes null, no inferred savings"
+  },
+  "stages": [
+    {
+      "id": "DF-00",
+      "name": "legacy_baseline_replay",
+      "depends_on": [],
+      "kind": "reproduction",
+      "planned_output": "asset bindings, historic replay status, exposure ledger and eligible-ID ledger",
+      "state": "not_run"
+    },
+    {
+      "id": "DF-01",
+      "name": "data_alignment_and_evaluator",
+      "depends_on": [
+        "DF-00"
+      ],
+      "kind": "contract_validation",
+      "planned_output": "OCR/page/window/row lineage, feature firewall, gold broker and scoring fixtures",
+      "state": "not_run"
+    },
+    {
+      "id": "DF-02",
+      "name": "compact_extractor_v0",
+      "depends_on": [
+        "DF-01"
+      ],
+      "kind": "training",
+      "planned_output": "trained v0, fixed-OCR baselines, seed-specific checkpoints, OOF train predictions",
+      "state": "not_run"
+    },
+    {
+      "id": "DF-03",
+      "name": "immediate_action_policy",
+      "depends_on": [
+        "DF-02"
+      ],
+      "kind": "fixed_extractor_comparison",
+      "planned_output": "train-only paired action panel, frozen crop/replace rule, dev policy comparison at (1,1)",
+      "state": "not_run"
+    },
+    {
+      "id": "DF-04",
+      "name": "policy_specific_label_acquisition_and_v1_training",
+      "depends_on": [
+        "DF-03"
+      ],
+      "kind": "learning_comparison",
+      "planned_output": "four Ad-buy acquisition queues, acquired/supervised label equality, four v1 plus replay-only continuation per seed",
+      "state": "not_run"
+    },
+    {
+      "id": "DF-05",
+      "name": "label_quality_or_loss_diagnostic",
+      "depends_on": [
+        "DF-04"
+      ],
+      "kind": "optional_isolated_diagnostic",
+      "planned_output": "conditional, same acquired field IDs for label-source diagnostic, never part of primary claims",
+      "state": "conditional"
+    },
+    {
+      "id": "DF-06",
+      "name": "recalibrated_model_bundle_and_service",
+      "depends_on": [
+        "DF-04"
+      ],
+      "kind": "integration",
+      "planned_output": "new bundle per model/seed, calibration and router refresh, service fault receipts",
+      "state": "not_run"
+    },
+    {
+      "id": "DF-07",
+      "name": "profile_then_optimize",
+      "depends_on": [
+        "DF-06"
+      ],
+      "kind": "systems_comparison",
+      "planned_output": "matched cold/warm stage trace and output-equivalence checks for reference and optimized path",
+      "state": "not_run"
+    },
+    {
+      "id": "DF-08",
+      "name": "frozen_final_evaluation",
+      "depends_on": [
+        "DF-03",
+        "DF-04",
+        "DF-06",
+        "DF-07"
+      ],
+      "kind": "confirmatory_evaluation",
+      "planned_output": "one adjudicated scoring stage of all pre-registered comparisons, sealed output replay and cost table",
+      "state": "not_run"
+    }
+  ],
+  "pre_final_receipt": {
+    "template": "templates/experiment_freeze.json from common root",
+    "requires": [
+      "source & dependency locks, exposure coverage and evidence",
+      "split, models, calibrators, router and workload hashes",
+      "verified actual target hardware and shared gpu0 lease",
+      "real train-only panel/pilot, resource ceilings, precision estimate",
+      "all arm identities, eligibility, cost caps and seed block",
+      "all quality-related choices settled on train/calibration/dev, fault/profile receipts",
+      "freeze hashes and time, then log single DF-08 access"
+    ],
+    "effective_document_n": null,
+    "actual_gpu_seconds_ceiling": null,
+    "actual_review_labels_ceiling": null,
+    "actual_crop_call_ceiling": null,
+    "actual_eligible_acquisition_labels_K": null,
+    "real_timed_human_minutes": null,
+    "gpu_peak_measured_mib": null,
+    "dataset_bytes_sha256": null,
+    "split_manifest_sha256": null,
+    "installed_model_and_config_hashes": [],
+    "root_R3_receipt": null,
+    "final_access_events": [],
+    "if_precision_or_budget_limited": "keep all predeclared rows in the plan; truncate in fixed priority order optional DF-05/STL, extra optimization, Registration repetitions, preserving matched Ad-buy core; confirmatory gate requires all three seeds and at least 20 independent groups",
+    "after_final": "no feedback to acquisition, training, threshold selection or model choice. Corrections to an implementation bug rerun all affected arms as a versioned reanalysis."
+  },
+  "legacy_source_anchors": {
+    "RFDI": {
+      "repo": "ReviveCoding/reliable-financial-document-intelligence",
+      "revision": "0138bf552126c1b8d20e671e51307165b43436cf",
+      "path": "scripts/v2_layoutlmv3.py",
+      "blob_sha": "04d7bfd3b196c5c4fc57bb159c91758a7753045d",
+      "evidence_url": "https://github.com/ReviveCoding/reliable-financial-document-intelligence/blob/0138bf552126c1b8d20e671e51307165b43436cf/scripts/v2_layoutlmv3.py"
+    },
+    "VERA": {
+      "repo": "ReviveCoding/VERA-Document-Field-Extraction-and-Verification-Under-a-Fixed-OCR-Budget",
+      "revision": "07694fb9d63629ce95ceb98603c593e862e1244a",
+      "path": "vera_all30/src/neural_reads.py",
+      "blob_sha": "f999a5c4fedabc5f6038558fc5c55a6248d5c5cf",
+      "evidence_url": "https://github.com/ReviveCoding/VERA-Document-Field-Extraction-and-Verification-Under-a-Fixed-OCR-Budget/blob/07694fb9d63629ce95ceb98603c593e862e1244a/vera_all30/src/neural_reads.py"
+    },
+    "SCALEFORGE": {
+      "repo": "ReviveCoding/scaleforge-ml",
+      "revision": "6bf1b53b6b2fca7d65429e6b0eb1103848371b73",
+      "path": "scripts/run_serving_grid.py",
+      "blob_sha": "f42d6be849cf7560e7fd64cdf22b14dd1105e668",
+      "evidence_url": "https://github.com/ReviveCoding/scaleforge-ml/blob/6bf1b53b6b2fca7d65429e6b0eb1103848371b73/scripts/run_serving_grid.py"
+    }
+  }
+}

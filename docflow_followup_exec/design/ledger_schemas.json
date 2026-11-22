@@ -1,0 +1,187 @@
+{
+  "version": "1.0",
+  "privacy": "Use document and annotator pseudonyms. Store raw private material with its access controls.",
+  "ledgers": {
+    "frozen_cohort": {
+      "unit": "one scoped contrast and document; provide a contrast-specific two-column CSV to paired_interval.py",
+      "required": [
+        "document_id",
+        "cluster_id"
+      ],
+      "audit_sidecar": [
+        "dataset",
+        "form",
+        "frame_date",
+        "layout_or_org_rule",
+        "exposure_result",
+        "duplicate_group",
+        "raw_pdf_sha256",
+        "ocr_sha256",
+        "eligibility",
+        "reason"
+      ]
+    },
+    "candidate_trace": {
+      "unit": "document, seed, page, field, candidate, arm",
+      "required": [
+        "document_id",
+        "seed",
+        "arm",
+        "source_slot",
+        "candidate_id",
+        "field",
+        "page",
+        "bbox",
+        "ocr_word_ids",
+        "raw_text",
+        "value_normalized",
+        "original_confidence",
+        "role",
+        "chosen",
+        "reason",
+        "final_row"
+      ],
+      "score_only_after_release": [
+        "gold_value_reachable",
+        "gold_value_and_place_reachable",
+        "first_error_stage"
+      ]
+    },
+    "labels": {
+      "unit": "one attempt per arm/seed, including unsuccessful attempts and confirmed absence",
+      "required": [
+        "seed",
+        "policy",
+        "attempt_index",
+        "document_id",
+        "query_id",
+        "field_or_pair",
+        "action_type",
+        "model_hash_before",
+        "features_hash_before",
+        "outcome_status",
+        "is_present_if_resolved",
+        "evidence_id",
+        "supervision_mask_hash",
+        "used_update_ids",
+        "tokens",
+        "updates",
+        "elapsed_cpu_seconds",
+        "annotation_seconds_or_null"
+      ],
+      "statuses": [
+        "present",
+        "absent",
+        "unresolved",
+        "invalid_id",
+        "unreadable"
+      ]
+    },
+    "release": {
+      "unit": "one joint release before any new confirmatory scoring",
+      "required": [
+        "version",
+        "approved_primary_ids",
+        "dropped_primary_ids_and_reasons",
+        "manifest_hashes",
+        "exposure_ledger_hash",
+        "input_hashes",
+        "scorer_hash",
+        "reader_provenance",
+        "weights_hashes",
+        "chosen_settings_by_arm",
+        "predictions_hashes_by_arm",
+        "K_or_null",
+        "date_before_gold_open",
+        "annotator_blinding_and_adjudication_receipt",
+        "evaluation_cache_key",
+        "software_and_hardware"
+      ]
+    },
+    "paired_loss": {
+      "unit": "one frozen doc/seed per contrast, all three seeds",
+      "required": [
+        "contrast",
+        "document_id",
+        "cluster_id",
+        "seed",
+        "control_loss",
+        "method_loss"
+      ],
+      "accepted_contrasts": [
+        "AD_CELLS",
+        "AD_ROWS",
+        "AD_LABELS"
+      ]
+    },
+    "paired_names": {
+      "unit": "one frozen doc with seed=fixed; each count is binary",
+      "required": [
+        "contrast",
+        "document_id",
+        "cluster_id",
+        "seed",
+        "control_tp",
+        "control_fp",
+        "control_fn",
+        "method_tp",
+        "method_fp",
+        "method_fn"
+      ],
+      "accepted_contrasts": [
+        "REG_NAMES"
+      ]
+    },
+    "service": {
+      "unit": "one request/arm within paired block",
+      "required": [
+        "block_id",
+        "order",
+        "policy_hash",
+        "request_id",
+        "document_id",
+        "pages",
+        "cache_state",
+        "reader_provenance",
+        "concurrency",
+        "warmup",
+        "wall_ms",
+        "cpu_ms",
+        "ocr_calls",
+        "timeout",
+        "status",
+        "fallback",
+        "output_hash",
+        "evidence_hash",
+        "offline_parity"
+      ]
+    },
+    "result_support": {
+      "unit": "one result with its denominator and release status",
+      "required": [
+        "contrast_or_slice",
+        "version",
+        "arm",
+        "source",
+        "target_documents",
+        "included_documents",
+        "clusters",
+        "present",
+        "absent",
+        "gold_rows",
+        "gold_cells",
+        "predicted_rows",
+        "seed_count",
+        "nonresponses",
+        "fallbacks",
+        "improved",
+        "tied",
+        "harmed",
+        "effect",
+        "interval",
+        "failure_reason",
+        "claim_scope"
+      ]
+    }
+  }
+}
