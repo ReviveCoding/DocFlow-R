@@ -44,17 +44,20 @@ def main():
         if not name.startswith("ad-buy-form/"):continue
         ids=x["ids"]
         templates=[registry[i]["template"] for i in ids]
-        groups=sorted(set(templates))
+        positions = {}
+        for index, template in enumerate(templates):
+            positions.setdefault(template, []).append(index)
+        groups = sorted(positions)
         rng=np.random.default_rng(20261121)
         sample=rng.integers(0,len(groups),size=(20000,len(groups)))
-        n=np.array([templates.count(t) for t in groups])
+        n = np.array([len(positions[template]) for template in groups])
         doc_sample=np.random.default_rng(20261121).integers(0,len(ids),size=(20000,len(ids)))
         o=x["individuals"]
         baseline=np.mean([o[f"single{s}"]["losses"] for s in (17,41,73)],axis=0)
         res={}
         for method,arms in {"vote":["vote"],"align":[f"align{s}" for s in (17,41,73)],"prune":[f"prune{s}" for s in (17,41,73)],"vote_prune":["vote+prune"]}.items():
             v=np.mean([o[k]["losses"] for k in arms],axis=0)-baseline
-            summ=np.array([sum(k for k,t in zip(v,templates) if t==j) for j in groups])
+            summ = np.array([sum(v[index] for index in positions[template]) for template in groups])
             res[method]={"template_clusters":len(groups),"template_cluster_95":np.quantile(summ[sample].sum(axis=1)/n[sample].sum(axis=1),[.025,.975]).tolist(),"four_posthoc_doc_98_75":np.quantile(v[doc_sample].mean(axis=1),[.00625,.99375]).tolist()}
         result[name]=res
     (outdir/"audit.json").write_text(json.dumps(result,allow_nan=False),encoding="utf8")
