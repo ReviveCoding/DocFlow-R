@@ -24,14 +24,15 @@ def proposals(i,p):
             if not v.get("box"):continue
             x,y=geom(v);byp[v["page"]].append(y);xs[v["page"],k].append(x)
         for page,yy in byp.items():ys[page].append((float(np.median(yy)),n))
+    x_medians = {key:float(np.median(values)) for key,values in xs.items()}
     def add(k,v,n,old,lines,body,header,footer):
         if not v.get("box") or not v.get("words"):return
         iden=(k,v["page"],tuple(v["words"]))
         if iden in lookup:
             if old and not cand[lookup[iden]]["old"]:raise ValueError("origin order")
             return
-        x,y=geom(v);cxs=xs[v["page"],k]
-        z=float(np.median(cxs)) if cxs else (820 if k==KEYS[0] else 320)
+        x,y=geom(v)
+        z=x_medians.get((v["page"],k), 820 if k==KEYS[0] else 320)
         txt=v["text"];baseconf=float(v["conf"]);near=min((abs(y-a) for a,_ in ys[v["page"]]),default=100)
         features=[float(k==KEYS[0]),float(old),baseconf,x/1000,y/1000,abs(x-z)/1000,min(near,150)/100,
                   len(v["words"])/12,(v["box"][2]-v["box"][0])/1000,(v["box"][3]-v["box"][1])/100,
@@ -50,7 +51,7 @@ def proposals(i,p):
             if not lines or abs(lines[-1][0]-y)>max(3,min(7,h*.45)):lines.append([y,[]])
             lines[-1][1].append(j)
         lines=[(y,sorted(ids,key=lambda j:w[j][1][0])) for y,ids in lines]
-        desc=xs[page,"program_desc"]; dx=float(np.median(desc)) if desc else 310.
+        dx=x_medians.get((page,"program_desc"),310.)
         span_lo,span_hi=max(5,dx-145),min(965,dx+170)
         heads=[y for y,ids in lines if len(HEADER.findall(" ".join(w[j][0] for j in ids)))>=2]
         start=min(heads,default=min((a for a,n in ys[page]),default=180)-10)
