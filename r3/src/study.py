@@ -193,6 +193,8 @@ def evaluate_cohort(
     policy="keep_original",
     cap=(1, 1),
     geometry=False,
+    *,
+    prepared=None,
 ):
     name = (
         key_for(c, seed, arm)
@@ -208,7 +210,10 @@ def evaluate_cohort(
         if set(roster) == set(existing["documents"]):
             return existing
         raise ValueError("evaluation roster mismatched")
-    pred = infer(c, seed, arm, roster, device, geometry)
+    if prepared is None:
+        pred, point_cache = infer(c, seed, arm, roster, device, geometry), None
+    else:
+        pred, point_cache = prepared()
     rows = {}
     after = {}
     gold = {}
@@ -222,7 +227,12 @@ def evaluate_cohort(
         d, ss = document_frame(i)
         g = load_labels(i, meta["role"], final=role == "final")
         gold[i] = g
-        points = scores(d, ss, pred[i], router, seed) if router else []
+        if point_cache is not None and i in point_cache:
+            points = point_cache[i]
+        else:
+            points = scores(d, ss, pred[i], router, seed) if router else []
+            if point_cache is not None:
+                point_cache[i] = points
         failure_file = (
             where(c, seed, arm + ("-geometry" if geometry else "")) / "failures" / (i + ".json")
         )
@@ -315,6 +325,25 @@ def evaluate_cohort(
     return res
 
 
+def evaluate_development_policies(c, seed, dev, device, router):
+    # A completed evaluation returns before resolving these development-only inputs.
+    @lru_cache(maxsize=1)
+    def prepared():
+        return infer(c, seed, "v0", dev, device), {}
+
+    for method in POLICIES:
+        evaluate_cohort(c, seed, "v0", dev, device, router, method, prepared=prepared)
+    for cap in ((0, 0), (1, 0), (0, 1)):
+        for method in (
+            "raw_confidence",
+            "calibrated_error_risk",
+            "predicted_net_benefit",
+        ):
+            evaluate_cohort(c, seed, "v0", dev, device, router, method, cap, prepared=prepared)
+    for method in ("weighted_risk", "benefit_review_first"):
+        evaluate_cohort(c, seed, "v0", dev, device, router, method, prepared=prepared)
+
+
 def seed_work(c, seed, device, shared):
     fit = ids(c, "fit")
     acq = ids(c, "acquisition")
@@ -322,17 +351,7 @@ def seed_work(c, seed, device, shared):
     train(c, seed, "v0", fit, dev=device)
     router = bundle(c, seed, "v0", shared, device)
     acc_pred = infer(c, seed, "v0", acq, device)
-    for method in POLICIES:
-        evaluate_cohort(c, seed, "v0", dev, device, router, method)
-    for cap in ((0, 0), (1, 0), (0, 1)):
-        for method in (
-            "raw_confidence",
-            "calibrated_error_risk",
-            "predicted_net_benefit",
-        ):
-            evaluate_cohort(c, seed, "v0", dev, device, router, method, cap)
-    for method in ("weighted_risk", "benefit_review_first"):
-        evaluate_cohort(c, seed, "v0", dev, device, router, method)
+    evaluate_development_policies(c, seed, dev, device, router)
     evaluate_cohort(c, seed, "v0", dev, device, None, geometry=True)
     arms = (
         list(SELECTORS) + ["continuation"]
