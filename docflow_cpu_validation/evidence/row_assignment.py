@@ -34,6 +34,11 @@ def regroup(p, template, model, mode):
             targets=[n for n,row in rows.items() if any(v["page"]==page and v.get("box") for v in row.values())]
             owners=[n for n in targets if key in rows[n] and rows[n][key]["page"]==page and rows[n][key].get("box")]
             if not owners: continue
+            # Every owner vacates its own slot. Other destinations must still
+            # be empty in the live result, even after earlier pages moved cells.
+            vacated=set(owners)
+            targets=[n for n in targets if n in vacated or
+                     not result.get(f"{n}:{key}",{}).get("text","").strip()]
             values=[rows[n][key] for n in owners]
             bounds=np.array([v["box"] for v in values],float)
             ys=(bounds[:,1]+bounds[:,3])/2
