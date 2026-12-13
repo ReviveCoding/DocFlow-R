@@ -37,7 +37,9 @@ def summarise(c,rows):
         entries=[r["scores"][k] for r in rows]
         if c==AD:
             result["perfect_rows"]=sum(r["perfect_rows"] for r in entries)
-            result["gold_rows"]=sum(by[i][0]["scores"][k]["gold_rows"] for i in ids)
+            # Both sides of the row accuracy ratio count every evaluated seed.
+            result["gold_rows"]=sum(r["gold_rows"] for r in entries)
+            result["unique_gold_rows"]=sum(by[i][0]["scores"][k]["gold_rows"] for i in ids)
             result["row_errors"]={j:sum(v["field_row_errors"][j] for v in entries) for j in ROW}
             result["changes"]=sum(r["changed_cells"][k] for r in rows)
         else:
