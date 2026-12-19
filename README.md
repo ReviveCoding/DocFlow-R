@@ -20,7 +20,14 @@ python -m pip install -r requirements-ci.txt
 python tests/check_release.py
 ```
 
-The check runs the original row-scoring and partial-label contracts on synthetic inputs, then exercises the real HTTP/SQLite service and compares it with offline prediction. It verifies the committed experiment counts and matched aggregate comparisons. Its temporary directory is independent of the experiment workspace. CI runs these checks on pushes and pull requests.
+The default command runs both checks in CI. To isolate a failure, select one scope.
+
+| Command | Inputs and checks |
+|---|---|
+| `python tests/check_release.py --scope tables` | Read the committed fit, cohort and contrast tables. Check the 36 core fits, matched row counts and four Ad-buy contrasts using only the standard library. |
+| `python tests/check_release.py --scope contracts` | Use synthetic documents for two schemas in a temporary directory. Check row scoring, partial labels and agreement between the HTTP/SQLite service and offline prediction. |
+
+To reproduce the measured training or latency results, first compare your original inputs with the [recorded source checksums](results/source_checksums.json).
 
 ## Research sources and reproduction
 

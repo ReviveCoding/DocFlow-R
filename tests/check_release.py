@@ -1,4 +1,5 @@
 """Run the released contracts without private documents, weights or GPU access."""
+import argparse
 import hashlib
 import json
 import math
@@ -21,7 +22,9 @@ def check_aggregate_results():
     assert all(len(bytes.fromhex(row["checkpoint_sha256"])) == hashlib.sha256().digest_size for row in fits)
     assert sum(row["updates"] for row in fits) == 31659
     assert sum(row["tokens"] for row in fits) == 19442811
-    mixed = next(row for row in load("paths.json") if row["cohort"] == "신경망 혼합")
+    # The archived rows use the original Korean label for the neural mixture.
+    neural_mixture = "신경망 혼합"
+    mixed = next(row for row in load("paths.json") if row["cohort"] == neural_mixture)
     assert mixed["protected_rows"] - mixed["before_rows"] == 24
     assert mixed["protected_rows"] - mixed["c11_rows"] == 484
     assert mixed["repeated_gold_rows"] == mixed["seeds"] * mixed["unique_gold_rows"]
@@ -56,6 +59,13 @@ def run_contracts(work):
 
 
 if __name__ == "__main__":
-    check_aggregate_results()
-    with tempfile.TemporaryDirectory() as temp:
-        run_contracts(Path(temp))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scope", choices=("all", "tables", "contracts"), default="all",
+                        help="Check recorded tables, run synthetic contracts, or do both.")
+    args = parser.parse_args()
+    if args.scope in ("all", "tables"):
+        check_aggregate_results()
+        print("Recorded tables passed")
+    if args.scope in ("all", "contracts"):
+        with tempfile.TemporaryDirectory() as temp:
+            run_contracts(Path(temp))
