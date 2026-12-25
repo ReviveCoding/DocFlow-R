@@ -41,3 +41,9 @@ To reproduce the measured training or latency results, first compare your origin
 | results | Preregistered contrasts, per-fit receipts, aggregate row trajectories and original evidence checksums |
 
 The three aggregate JSON tables and CPU tests run without the experimental datasets or model weights. Historical training and full replay require the original frozen inputs and environment. The [Korean technical report](docs/results-ko.md) describes the sequence, split definitions, exposures, and uncertainty. For a full replay use [the reproduction notes](docs/reproduction.md). The source-data and model licenses apply separately from this repository.
+
+## Pretrained weights and inference
+
+Run the predicted-net-benefit routers for advertising orders and registration forms with seeds 17, 41 and 73. Each model estimates field error risk and expected gains from rereading or human review.
+
+[Download the weights](https://github.com/ReviveCoding/DocFlow-R/releases/tag/router-weights-v1) · [Run inference and reproduce the checks](WEIGHTS.md) · [Inference code](infer_router.py)
